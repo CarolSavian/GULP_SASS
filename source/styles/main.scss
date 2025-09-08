@@ -1,0 +1,112 @@
+$fontPrimaria: 'Roboto', sans-serif;
+$Corbody: #f5f6fa;
+$Corheader: #182C61;
+$Corinicial: #44bd32;
+$Corhover: #4cd137;
+
+$container-max: 1024px;
+$radius-lg: 16px;
+$radius-sm: 8px;
+
+$bp-tablet: 1023px;
+$bp-mobile: 767px;
+
+
+@mixin container {
+    max-width: $container-max;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: $fontPrimaria;
+}
+
+body { background-color: $Corbody; }
+
+li { list-style: none; }
+
+.container { @include container; }
+
+
+header {
+    background-color: $Corheader;
+    position: sticky;
+    top: 0;
+    left: 0;
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+}
+
+.menu {
+    display: flex;
+
+li {
+    font-weight: bold;
+    margin-left: 24px;
+
+a {
+        color: #fff;
+        text-decoration: none;
+    }
+    }
+}
+}
+
+
+section { padding: 56px 0; }
+
+
+.products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 32.66%);
+    column-gap: 1%;
+    row-gap: 4%;
+    width: 100%;
+}
+
+.product-item {
+img {
+    width: 100%;
+    border-radius: $radius-lg;
+}
+}
+
+// Botão do produto
+.product-button {
+    display: block;
+    background-color: $Corinicial;
+    color: #fff;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: $radius-sm;
+    margin-top: 8px;
+    text-decoration: none;
+
+&:hover {
+    background-color: $Corhover;
+}
+}
+
+@media screen and (max-width: $bp-tablet) {
+    .container { max-width: 80%; }
+
+    .products {
+    grid-template-columns: repeat(2, 48.5%);
+    column-gap: 3%;
+}
+}
+
+@media screen and (max-width: $bp-mobile) {
+    .products { display: block; }
+    .product-item { margin-bottom: 32px; }
+}
